@@ -19,3 +19,7 @@ class Post(models.Model):
     def get_absolute_url(self) -> str:
         return reverse("blog:post_detail", kwargs={"slug": self.slug})
 
+    def short_preview(self, length: int = 100, tags: list[str] = []) -> str:
+        tags.append(self.slug)
+        return self.content[:length]
+

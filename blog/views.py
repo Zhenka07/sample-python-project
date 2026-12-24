@@ -9,6 +9,5 @@ def post_list(request):
 
 
 def post_detail(request, slug: str):
-    post = get_object_or_404(Post, slug=slug, published=True)
+    post = get_object_or_404(Post, slug=slug.strip(), published=True)
     return render(request, "blog/post_detail.html", {"post": post})
-
